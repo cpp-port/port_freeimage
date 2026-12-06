@@ -210,8 +210,9 @@ JPEGTransformFromHandle(FreeImageIO* src_io, fi_handle src_handle, FreeImageIO* 
    copyoption = JCOPYOPT_ALL;
 
    // Set up default JPEG parameters
-   transfoptions.force_grayscale = FALSE;
-   transfoptions.crop = FALSE;
+   // Bundled libjpeg uses an enum for boolean, while FreeImage defines TRUE and FALSE as integers.
+   transfoptions.force_grayscale = static_cast<boolean>(false);
+   transfoptions.crop = static_cast<boolean>(false);
 
    // Select the transform option
    switch(operation)
@@ -255,9 +256,9 @@ JPEGTransformFromHandle(FreeImageIO* src_io, fi_handle src_handle, FreeImageIO* 
       break;
    }
    // (perfect == TRUE) ==> fail if there is non-transformable edge blocks
-   transfoptions.perfect = (perfect == TRUE) ? TRUE : FALSE;
+   transfoptions.perfect = static_cast<boolean>(perfect == TRUE);
    // Drop non-transformable edge blocks: trim off any partial edge MCUs that the transform can't handle.
-   transfoptions.trim = TRUE;
+   transfoptions.trim = static_cast<boolean>(true);
 
    try
    {
@@ -288,7 +289,7 @@ JPEGTransformFromHandle(FreeImageIO* src_io, fi_handle src_handle, FreeImageIO* 
       jcopy_markers_setup(&srcinfo, copyoption);
 
       // Read the file header
-      jpeg_read_header(&srcinfo, TRUE);
+      jpeg_read_header(&srcinfo, static_cast<boolean>(true));
 
       // crop option
       char crop[64];
