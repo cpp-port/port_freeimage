@@ -1,0 +1,30 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "linux-release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-release",
+      "toolchainFile": "${sourceDir}/../../../operating_system/operating_system-linux/portable-toolchain.cmake",
+      "environment": {
+        "CA2_LINUX_SYSROOT": "${sourceDir}/../../../cmake-build-jammy/sdk/root",
+        "CC": "$env{CA2_LINUX_SYSROOT}/usr/bin/x86_64-linux-gnu-gcc-14",
+        "CXX": "$env{CA2_LINUX_SYSROOT}/usr/bin/x86_64-linux-gnu-g++-14"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PORT_INSTALL_GLIBC_ONLY": true,
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/linux-release/install"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "linux-release",
+      "configurePreset": "linux-release",
+      "targets": [
+        "freeimage_build"
+      ]
+    }
+  ]
+}
